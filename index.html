@@ -158,12 +158,6 @@
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .eyebrow .rivet {
-                animation: none;
-            }
-        }
-
         h1,
         h2,
         h3,
@@ -261,13 +255,18 @@
             transition: transform 0.4s cubic-bezier(.22, 1, .36, 1), box-shadow 0.4s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
         }
 
+        .btn:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
         .btn-primary {
             background: var(--oxblood);
             color: var(--parchment);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             background: var(--oxblood-bright);
             transform: translateY(-2px);
             box-shadow: 0 16px 32px -14px rgba(124, 37, 49, 0.7);
@@ -367,15 +366,6 @@
             gap: 10px;
         }
 
-        .logo .mark {
-            width: 18px;
-            height: 22px;
-        }
-
-        .logo .mark path {
-            stroke: var(--brass-bright);
-        }
-
         .nav-links {
             display: flex;
             align-items: center;
@@ -412,11 +402,6 @@
         .nav-links a:hover::after {
             transform: scaleX(1);
             transform-origin: left;
-        }
-
-        .nav-cta {
-            padding: 11px 22px;
-            font-size: 0.8rem;
         }
 
         .nav-toggle {
@@ -519,29 +504,6 @@
             object-fit: contain;
         }
 
-        .locket-art .lid {
-            transform-origin: 50% 20%;
-            animation: locketOpen 1.6s cubic-bezier(.22, 1, .36, 1) 0.3s both;
-        }
-
-        @keyframes locketOpen {
-            0% {
-                transform: rotateX(70deg) translateY(4px);
-                opacity: 0.4;
-            }
-
-            100% {
-                transform: rotateX(0deg) translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .locket-art .lid {
-                animation: none;
-            }
-        }
-
         .hero-caption {
             position: absolute;
             bottom: -14px;
@@ -614,26 +576,6 @@
             inset: 10px;
             border: 1px solid rgba(233, 225, 208, 0.14);
             pointer-events: none;
-        }
-
-        .portrait .monogram {
-            font-family: var(--serif);
-            font-style: italic;
-            font-weight: 500;
-            font-size: 4.2rem;
-            color: rgba(233, 225, 208, 0.9);
-        }
-
-        .portrait .caption {
-            position: absolute;
-            bottom: 22px;
-            left: 0;
-            right: 0;
-            text-align: center;
-            color: rgba(233, 225, 208, 0.5);
-            font-size: 0.68rem;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
         }
 
         .portrait-img {
@@ -828,21 +770,6 @@
             object-position: center;
         }
 
-        .coming-soon-ribbon {
-            position: absolute;
-            top: 18px;
-            right: -34px;
-            transform: rotate(35deg);
-            background: var(--oxblood);
-            color: var(--parchment);
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 5px 44px;
-            z-index: 2;
-        }
-
         .book-cover .vol-label {
             font-size: 0.66rem;
             letter-spacing: 0.3em;
@@ -858,7 +785,8 @@
             opacity: 0.85;
         }
 
-        .book-cover .cover-mark path {
+        .book-cover .cover-mark path,
+        .book-cover .cover-mark ellipse {
             stroke: var(--brass-bright);
         }
 
@@ -923,12 +851,6 @@
             pointer-events: none;
         }
 
-        .retail-btn.is-disabled:hover {
-            transform: none;
-            background: rgba(233, 225, 208, 0.02);
-            border-color: var(--hairline-dark);
-        }
-
         .book-meta-row {
             font-size: 0.82rem;
             letter-spacing: 0.03em;
@@ -943,6 +865,62 @@
                 radial-gradient(ellipse 130% 85% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.4) 100%),
                 var(--void-deep);
             padding: 130px 0;
+        }
+
+        .story-tabs {
+            display: flex;
+            gap: 36px;
+            margin-bottom: 48px;
+            border-bottom: 1px solid var(--hairline-dark);
+        }
+
+        .story-tab {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--fog);
+            padding: 0 2px 14px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .story-tab::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--oxblood-bright);
+            transform: scaleX(0);
+            transition: transform 0.35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .story-tab:hover,
+        .story-tab.is-active {
+            color: var(--parchment);
+        }
+
+        .story-tab.is-active::after {
+            transform: scaleX(1);
+        }
+
+        .story-tab:focus-visible,
+        .story-card:focus-visible {
+            outline: 2px solid var(--brass-bright);
+            outline-offset: 4px;
+        }
+
+        .story-panel[hidden] {
+            display: none;
+        }
+
+        .story-empty {
+            color: var(--fog);
+            font-style: italic;
         }
 
         .story-grid {
@@ -1009,12 +987,6 @@
             font-size: 1.4rem;
         }
 
-        .story-card .story-meta {
-            font-size: 0.78rem;
-            letter-spacing: 0.04em;
-            color: var(--brass-bright);
-        }
-
         @media (hover: none) {
             .story-cover .read-hint {
                 opacity: 1;
@@ -1056,16 +1028,6 @@
         .field-note:hover {
             transform: translateY(-6px);
             box-shadow: 0 30px 54px -32px rgba(30, 26, 23, 0.28);
-        }
-
-        .field-note .tag {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--oxblood);
-            margin-bottom: 16px;
-            display: block;
         }
 
         .field-note h3 {
@@ -1115,7 +1077,8 @@
 
         .service-icon svg path,
         .service-icon svg line,
-        .service-icon svg rect {
+        .service-icon svg rect,
+        .service-icon svg circle {
             stroke: var(--oxblood);
         }
 
@@ -1132,6 +1095,11 @@
             grid-template-columns: 0.85fr 1.15fr;
             gap: clamp(40px, 6vw, 90px);
             align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(2rem, 3.2vw, 2.7rem);
+            margin: 16px 0 22px;
         }
 
         .contact-info p {
@@ -1157,7 +1125,8 @@
         }
 
         .contact-detail svg path,
-        .contact-detail svg circle {
+        .contact-detail svg circle,
+        .contact-detail svg rect {
             stroke: var(--brass-bright);
         }
 
@@ -1218,10 +1187,8 @@
             min-height: 140px;
         }
 
-        .form-note {
-            font-size: 0.8rem;
-            color: rgba(233, 225, 208, 0.4);
-            margin-top: 8px;
+        .contact-form .btn {
+            width: 100%;
         }
 
         /* ============ FOOTER ============ */
@@ -1230,17 +1197,6 @@
             background: var(--void-deep);
             text-align: center;
             border-top: 1px solid var(--hairline-dark);
-        }
-
-        .site-footer .mark {
-            width: 16px;
-            height: 20px;
-            margin: 0 auto 14px;
-            opacity: 0.6;
-        }
-
-        .site-footer .mark path {
-            stroke: var(--brass-bright);
         }
 
         .site-footer p {
@@ -1287,10 +1243,6 @@
                 justify-content: center;
             }
 
-            .field-notes {
-                grid-template-columns: 1fr 1fr;
-            }
-
             .beyond-items {
                 grid-template-columns: 1fr;
             }
@@ -1333,10 +1285,6 @@
                 display: none;
             }
 
-            .nav-cta {
-                margin-top: 6px;
-            }
-
             .nav-toggle {
                 display: flex;
             }
@@ -1358,6 +1306,10 @@
                 font-size: 0.7rem;
                 padding: 9px 16px;
             }
+
+            .story-tabs {
+                gap: 28px;
+            }
         }
     </style>
 </head>
@@ -1366,9 +1318,7 @@
 
     <header class="site-header" id="site-header">
         <nav class="wrap nav-inner">
-            <a href="#home" class="logo">
-                Cheryl Mills
-            </a>
+            <a href="#home" class="logo">Cheryl Mills</a>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About Me</a></li>
@@ -1411,11 +1361,9 @@
                     <div class="locket-frame">
                         <img class="locket-art" src="locketchro.png" alt="The Secret Locket">
                     </div>
-
-                    <div class="hero-caption">
-                        The Secret Locket — Out Now
-                    </div>
+                    <div class="hero-caption">The Secret Locket — Out Now</div>
                 </div>
+            </div>
         </section>
 
         <div class="hinge-seam"></div>
@@ -1626,71 +1574,90 @@
 
         <div class="hinge-seam"><span class="seal">III</span></div>
 
-  <!-- ============ STORIES ============ -->
-<section id="stories">
-    <div class="wrap">
-        <div class="section-head">
-            <span class="eyebrow"><span class="rivet"></span>Short Fiction</span>
-            <h2>Stories to read in the dark.</h2>
-            <p>Standalone tales from beyond the Chronicles. Choose a cover to read the story as a PDF.</p>
-        </div>
+        <!-- ============ STORIES ============ -->
+        <section id="stories">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow"><span class="rivet"></span>Short Fiction</span>
+                    <h2>Stories to read in the dark.</h2>
+                    <p>Standalone tales from beyond the Chronicles. Choose a cover to read the story as a PDF.</p>
+                </div>
 
-        <div class="story-grid">
-            <a class="story-card" href="Blood-Runes-1.pdf" target="_blank" rel="noopener"
-                aria-label="Read Blood Runes (PDF)">
-                <div class="story-cover">
-                    <img src="Blood-Runes-1.png" alt="Blood Runes story cover" loading="lazy">
-                    <span class="read-hint">Read Story</span>
+                <div class="story-tabs" role="tablist" aria-label="Story genres">
+                    <button class="story-tab is-active" role="tab" id="tab-horror" aria-selected="true"
+                        aria-controls="panel-horror">Horror</button>
+                    <button class="story-tab" role="tab" id="tab-love" aria-selected="false"
+                        aria-controls="panel-love">Love</button>
                 </div>
-                <h3>Blood Runes</h3>
-            </a>
 
-            <a class="story-card" href="Blood-Runes-2.pdf" target="_blank" rel="noopener"
-                aria-label="Read Story Two (PDF)">
-                <div class="story-cover">
-                    <img src="Blood-Runes-2.png" alt="Story Two story cover" loading="lazy">
-                    <span class="read-hint">Read Story</span>
-                </div>
-                <h3>Blood Runes Part 2 The Third Face</h3>
-            </a>
-            
-                <a class="story-card" href="Blood-Runes-3.pdf" target="_blank" rel="noopener"
-                    aria-label="Read Story Three (PDF)">
-                <div class="story-cover">
-                    <img src="Blood-Runes-3.png" alt="Story Three story cover" loading="lazy">
-                    <span class="read-hint">Read Story</span>
-                </div>
-                <h3>The Empty Rocking Chair</h3>
-            </a>
-                 <a class="story-card" href="Blood-Runes-4.pdf" target="_blank" rel="noopener"
-                    aria-label="Read Story Three (PDF)">
-                <div class="story-cover">
-                    <img src="Blood-Runes-4.png" alt="Story Three story cover" loading="lazy">
-                    <span class="read-hint">Read Story</span>
-                </div>
-                <h3>The Devil’s Ember Ledger</h3>
-            </a>
-                <a class="story-card" href="Blood-Runes-5.pdf" target="_blank" rel="noopener"
-                    aria-label="Read Story Three (PDF)">
-                <div class="story-cover">
-                    <img src="Blood-Runes-5.png" alt="Story Three story cover" loading="lazy">
-                    <span class="read-hint">Read Story</span>
-                </div>
-                <h3>The Girl at the Window</h3>
-            </a>
-             <a class="story-card" href="Blood-Runes-6.pdf" target="_blank" rel="noopener"
-                    aria-label="Read Story Three (PDF)">
-                <div class="story-cover">
-                    <img src="Blood-Runes-6.png" alt="Story Three story cover" loading="lazy">
-                    <span class="read-hint">Read Story</span>
-                </div>
-                <h3>Confessions of the Dead</h3>
-            </a>
-        </div>
-    </div>
-</section>
+                <div class="story-panel" id="panel-horror" role="tabpanel" aria-labelledby="tab-horror">
+                    <div class="story-grid">
+                        <a class="story-card" href="Blood-Runes-1.pdf" target="_blank" rel="noopener"
+                            aria-label="Read Blood Runes (PDF)">
+                            <div class="story-cover">
+                                <img src="Blood-Runes-1.png" alt="Blood Runes story cover" loading="lazy">
+                                <span class="read-hint">Read Story</span>
+                            </div>
+                            <h3>Blood Runes</h3>
+                        </a>
 
-<div class="hinge-seam"><span class="seal">IV</span></div>
+                        <a class="story-card" href="Blood-Runes-2.pdf" target="_blank" rel="noopener"
+                            aria-label="Read Blood Runes Part 2: The Third Face (PDF)">
+                            <div class="story-cover">
+                                <img src="Blood-Runes-2.png" alt="Blood Runes Part 2 story cover" loading="lazy">
+                                <span class="read-hint">Read Story</span>
+                            </div>
+                            <h3>Blood Runes Part 2 The Third Face</h3>
+                        </a>
+
+                        <a class="story-card" href="Blood-Runes-3.pdf" target="_blank" rel="noopener"
+                            aria-label="Read The Empty Rocking Chair (PDF)">
+                            <div class="story-cover">
+                                <img src="Blood-Runes-3.png" alt="The Empty Rocking Chair story cover" loading="lazy">
+                                <span class="read-hint">Read Story</span>
+                            </div>
+                            <h3>The Empty Rocking Chair</h3>
+                        </a>
+
+                        <a class="story-card" href="Blood-Runes-4.pdf" target="_blank" rel="noopener"
+                            aria-label="Read The Devil’s Ember Ledger (PDF)">
+                            <div class="story-cover">
+                                <img src="Blood-Runes-4.png" alt="The Devil’s Ember Ledger story cover" loading="lazy">
+                                <span class="read-hint">Read Story</span>
+                            </div>
+                            <h3>The Devil’s Ember Ledger</h3>
+                        </a>
+
+                        <a class="story-card" href="Blood-Runes-5.pdf" target="_blank" rel="noopener"
+                            aria-label="Read The Girl at the Window (PDF)">
+                            <div class="story-cover">
+                                <img src="Blood-Runes-5.png" alt="The Girl at the Window story cover" loading="lazy">
+                                <span class="read-hint">Read Story</span>
+                            </div>
+                            <h3>The Girl at the Window</h3>
+                        </a>
+
+                        <a class="story-card" href="Blood-Runes-6.pdf" target="_blank" rel="noopener"
+                            aria-label="Read Confessions of the Dead (PDF)">
+                            <div class="story-cover">
+                                <img src="Blood-Runes-6.png" alt="Confessions of the Dead story cover" loading="lazy">
+                                <span class="read-hint">Read Story</span>
+                            </div>
+                            <h3>Confessions of the Dead</h3>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="story-panel" id="panel-love" role="tabpanel" aria-labelledby="tab-love" hidden>
+                    <div class="story-grid">
+                        <p class="story-empty">Love stories coming soon.</p>
+                        <!-- Add love story cards here using the same .story-card markup as above -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="hinge-seam"><span class="seal">IV</span></div>
 
         <!-- ============ SERVICES ============ -->
         <section id="services" class="grain on-light">
@@ -1772,8 +1739,7 @@
             <div class="wrap contact-grid">
                 <div class="contact-info">
                     <span class="eyebrow"><span class="rivet"></span>Get In Touch</span>
-                    <h2 style="font-size: clamp(2rem, 3.2vw, 2.7rem); margin: 16px 0 22px;">Let's start a conversation.
-                    </h2>
+                    <h2>Let's start a conversation.</h2>
                     <p>Whether you're a reader, a fellow writer, a book club, or an event organizer wanting to talk
                         about <em>The Locket Chronicles</em> — or hear about the ghosts along the way — Cheryl reads and
                         answers every message herself.</p>
@@ -1795,7 +1761,8 @@
                         Speaking, festivals &amp; media enquiries welcome
                     </div>
                 </div>
-                <form class="contact-form" action="https://formspree.io/f/xnjevgze" method="POST">
+
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/xnjevgze" method="POST">
                     <div class="form-row">
                         <div class="field">
                             <label for="fullname">Full Name</label>
@@ -1811,13 +1778,10 @@
                         <textarea id="message" name="message" placeholder="Tell Cheryl what's on your mind..."
                             required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
-                    <p class="form-note">This form is currently unconnected to a backend — link it to your preferred
-                        form handler (e.g. Formspree) before deploying live.</p>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
                 </form>
             </div>
         </section>
-
     </main>
 
     <footer class="site-footer">
@@ -1825,72 +1789,84 @@
     </footer>
 
     <script>
-        (function () {
-            var header = document.getElementById('site-header');
-            var toggle = document.getElementById('nav-toggle');
-            var navLinks = document.getElementById('nav-links');
+        (() => {
+            const $ = (sel, ctx = document) => ctx.querySelector(sel);
+            const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-            window.addEventListener('scroll', function () {
-                header.classList.toggle('is-scrolled', window.scrollY > 12);
-            });
+            const header = $('#site-header');
+            const toggle = $('#nav-toggle');
+            const nav = $('#nav-links');
+            const tabs = $$('.story-tab');
+            const form = $('#contact-form');
 
-            toggle.addEventListener('click', function () {
-                var isOpen = navLinks.classList.toggle('is-open');
-                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
+            // Header shadow on scroll
+            addEventListener('scroll', () => {
+                header.classList.toggle('is-scrolled', scrollY > 12);
+            }, { passive: true });
 
-            navLinks.querySelectorAll('a').forEach(function (link) {
-                link.addEventListener('click', function () {
-                    navLinks.classList.remove('is-open');
-                    toggle.setAttribute('aria-expanded', 'false');
+            // Mobile nav
+            const setNav = open => {
+                nav.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', open);
+            };
+            toggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+            $$('a', nav).forEach(a => a.addEventListener('click', () => setNav(false)));
+
+            // Story tabs
+            const selectTab = selected => {
+                tabs.forEach(tab => {
+                    const active = tab === selected;
+                    tab.classList.toggle('is-active', active);
+                    tab.setAttribute('aria-selected', active);
+                    tab.tabIndex = active ? 0 : -1;
+                    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+                });
+            };
+            tabs.forEach((tab, i) => {
+                tab.addEventListener('click', () => selectTab(tab));
+                tab.addEventListener('keydown', e => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+                    selectTab(next);
+                    next.focus();
                 });
             });
 
-            var form = document.getElementById('contact-form');
+            // Contact form (Formspree)
+            const btn = $('button[type="submit"]', form);
+            const label = btn.textContent;
 
-            form.addEventListener('submit', function (e) {
-                e.preventDefault(); // Prevents the page from reloading
+            const flash = (text, bg) => {
+                btn.textContent = text;
+                btn.style.background = bg;
+                setTimeout(() => {
+                    btn.textContent = label;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 2600);
+            };
 
-                var button = form.querySelector('button[type="submit"]');
-                var originalText = button.textContent;
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                btn.textContent = 'Sending...';
+                btn.disabled = true;
 
-                // Prepare form data to send to Formspree
-                var data = new FormData(form);
-
-                button.textContent = 'Sending...';
-                button.disabled = true;
-
-                fetch(form.action, {
-                    method: form.method,
-                    body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                }).then(response => {
-                    if (response.ok) {
-                        button.textContent = 'Message Sent';
-                        button.style.background = '#9c3140';
+                try {
+                    const res = await fetch(form.action, {
+                        method: form.method,
+                        body: new FormData(form),
+                        headers: { Accept: 'application/json' }
+                    });
+                    if (res.ok) {
                         form.reset();
+                        flash('Message Sent', '#9c3140');
                     } else {
-                        button.textContent = 'Error!';
-                        button.style.background = 'red';
+                        flash('Error!', '#a33');
                     }
-                    setTimeout(function () {
-                        button.textContent = originalText;
-                        button.style.background = '';
-                        button.disabled = false;
-                    }, 2600);
-                }).catch(error => {
-                    button.textContent = 'Error!';
-                    button.style.background = 'red';
-                    setTimeout(function () {
-                        button.textContent = originalText;
-                        button.style.background = '';
-                        button.disabled = false;
-                    }, 2600);
-                });
+                } catch {
+                    flash('Error!', '#a33');
+                }
             });
-
         })();
     </script>
 
